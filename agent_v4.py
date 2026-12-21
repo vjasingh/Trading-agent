@@ -469,13 +469,13 @@ END_RECOMMENDATION_LOG_JSON
 
 Replace the template with real values — one object per recommended trade (TSLA put, TSLA CC, each watchlist pick). For "type" use "put" or "call". For "stars" use integer 3/4/5 for watchlist picks, null for TSLA trades."""
 
-client = anthropic.Anthropic()
-response = client.messages.create(
-        model="claude-sonnet-5-5",
-        max_tokens=5000,
-        messages=[{"role": "user", "content": prompt}]
+    client = anthropic.Anthropic()
+    response = client.messages.create(
+            model="claude-sonnet-5-5",
+            max_tokens=5000,
+            messages=[{"role": "user", "content": prompt}]
     )
-return "".join(b.text for b in response.content if getattr(b, "type", None) == "text")    
+    return "".join(b.text for b in response.content if getattr(b, "type", None) == "text")    
 def parse_and_strip_log(brief_text):
     """Extract the JSON log block from Claude's response. Always safe — never blocks email."""
     try:
