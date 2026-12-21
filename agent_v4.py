@@ -479,7 +479,7 @@ Replace the template with real values — one object per recommended trade (TSLA
     except Exception as e:
         print(f"CLAUDE API ERROR: {repr(e)}")
         raise
-    return response.content[0].text
+       return "".join(b.text for b in response.content if getattr(b, "type", None) == "text")
 
 def parse_and_strip_log(brief_text):
     """Extract the JSON log block from Claude's response. Always safe — never blocks email."""
