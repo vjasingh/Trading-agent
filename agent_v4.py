@@ -472,7 +472,7 @@ Replace the template with real values — one object per recommended trade (TSLA
     client = anthropic.Anthropic()
     response = client.messages.create(
             model="claude-sonnet-5-5",
-            max_tokens=5000,
+            max_tokens=16000,
             messages=[{"role": "user", "content": prompt}]
     )
     return "".join(b.text for b in response.content if getattr(b, "type", None) == "text")    
